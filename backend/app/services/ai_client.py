@@ -1,12 +1,21 @@
 import httpx
 
-from app.config import Settings
+from app.config import Settings, settings
+from app.services.rate_limiter import RateLimiter
 
 REQUEST_TIMEOUT_SECONDS = 10.0
+
+_rate_limiter = RateLimiter(settings.llm_rate_limit_per_minute)
+
+
+def budget_available() -> bool:
+    return _rate_limiter.available()
 
 
 async def complete(settings: Settings, messages: list[dict], *, json_mode: bool = False) -> str | None:
     if not settings.llm_api_key:
+        return None
+    if not _rate_limiter.try_acquire():
         return None
 
     payload = {

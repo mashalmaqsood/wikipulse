@@ -90,7 +90,7 @@ function App() {
             stale={isStale}
             testId="stat-edits-per-minute"
             label="Edits per minute"
-            value={activeStats.edits_per_minute.toFixed(1)}
+            value={String(activeStats.edits_per_minute)}
             sublabel={selectedWiki === ALL_WIKIS ? "Across all wikis" : `On ${selectedWiki}`}
             trailing={<Sparkline values={history} />}
           />

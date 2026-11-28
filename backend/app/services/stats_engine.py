@@ -5,8 +5,8 @@ from typing import NamedTuple
 from app.models.events import RecentChangeEvent
 
 WINDOW_SECONDS = 300.0
+EDITS_PER_MINUTE_WINDOW_SECONDS = 60.0
 TOP_PAGES_LIMIT = 10
-MIN_ELAPSED_SECONDS = 5.0
 
 
 class _Record(NamedTuple):
@@ -18,7 +18,6 @@ class _Record(NamedTuple):
 class StatsEngine:
     def __init__(self) -> None:
         self._records: deque[_Record] = deque()
-        self._started_at = time.monotonic()
 
     def record(self, event: RecentChangeEvent) -> None:
         if not event.is_qualifying:
@@ -27,17 +26,12 @@ class StatsEngine:
 
     def snapshot(self) -> dict:
         self._evict_stale()
-
-        elapsed_seconds = time.monotonic() - self._started_at
-        if elapsed_seconds < MIN_ELAPSED_SECONDS:
-            elapsed_minutes = 0.0
-        else:
-            elapsed_minutes = min(elapsed_seconds, WINDOW_SECONDS) / 60.0
+        now = time.monotonic()
 
         return {
-            "global": self._compute(self._records, elapsed_minutes),
+            "global": self._compute(self._records, now),
             "by_wiki": {
-                wiki: self._compute(records, elapsed_minutes)
+                wiki: self._compute(records, now)
                 for wiki, records in self._group_by_wiki().items()
             },
         }
@@ -54,8 +48,9 @@ class StatsEngine:
         return groups
 
     @staticmethod
-    def _compute(records, elapsed_minutes: float) -> dict:
-        edits_per_minute = round(len(records) / elapsed_minutes, 2) if elapsed_minutes > 0 else 0.0
+    def _compute(records, now: float) -> dict:
+        recent_cutoff = now - EDITS_PER_MINUTE_WINDOW_SECONDS
+        edits_per_minute = sum(1 for r in records if r.arrival_time >= recent_cutoff)
         top_pages = Counter(r.title for r in records).most_common(TOP_PAGES_LIMIT)
         return {
             "edits_per_minute": edits_per_minute,

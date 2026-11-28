@@ -2,7 +2,7 @@ import json
 
 from app.config import Settings
 from app.models.events import RecentChangeEvent
-from app.services.ai_client import complete
+from app.services.ai_client import budget_available, complete
 from app.services.vandalism_filter import looks_suspicious
 
 SYSTEM_PROMPT = (
@@ -17,6 +17,9 @@ async def check_vandalism(settings: Settings, event: RecentChangeEvent) -> dict 
     rule_reason = looks_suspicious(event)
     if rule_reason is None:
         return None
+
+    if not budget_available():
+        return {"verdict": "rule_only", "reason": rule_reason}
 
     prompt = (
         f'Edit to "{event.title}" by user "{event.user}" (bot={event.bot}).\n'

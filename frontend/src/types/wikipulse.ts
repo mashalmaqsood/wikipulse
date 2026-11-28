@@ -14,7 +14,7 @@ export interface Stats {
 }
 
 export interface VandalismVerdict {
-  verdict: "vandalism" | "clean" | "uncertain";
+  verdict: "vandalism" | "clean" | "uncertain" | "rule_only";
   reason: string;
 }
 

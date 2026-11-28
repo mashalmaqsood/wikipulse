@@ -676,6 +676,14 @@
   color: var(--flag-clean-text);
 }
 
+.flag-box--rule_only {
+  background: var(--track);
+  border: 1px solid var(--border);
+}
+.flag-box--rule_only .flag-box__label {
+  color: var(--muted);
+}
+
 .feed__footer {
   padding: 10px 20px;
   border-top: 1px solid var(--border);

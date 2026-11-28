@@ -4,6 +4,7 @@ const LABELS: Record<VandalismVerdict["verdict"], string> = {
   vandalism: "Likely vandalism",
   uncertain: "Needs review",
   clean: "Checked, clean",
+  rule_only: "Flagged, not AI-reviewed",
 };
 
 export function VandalismBadge({ vandalism }: { vandalism: VandalismVerdict | null }) {
