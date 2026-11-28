@@ -3,7 +3,7 @@ from app.services.feed_buffer import MAX_FEED_ITEMS, FeedBuffer
 
 
 def _event(type_: str, title: str) -> RecentChangeEvent:
-    return RecentChangeEvent(type=type_, title=title, wiki="enwiki", user="tester", timestamp=0)
+    return RecentChangeEvent(id=1, type=type_, title=title, wiki="enwiki", user="tester", timestamp=0)
 
 
 def test_non_qualifying_events_are_ignored():

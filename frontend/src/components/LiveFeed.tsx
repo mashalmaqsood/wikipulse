@@ -81,8 +81,8 @@ export function LiveFeed({ items }: { items: FeedItem[] }) {
             No edits match this filter yet. New edits will appear here as they arrive.
           </li>
         )}
-        {visible.map((item, index) => (
-          <li key={index} className="live-feed__item" data-testid="live-feed-item">
+        {visible.map((item) => (
+          <li key={`${item.wiki}-${item.id}`} className="live-feed__item" data-testid="live-feed-item">
             <div className="live-feed__row">
               <span className="live-feed__title">{item.title}</span>
               <span className={`live-feed__delta ${item.length_delta !== null && item.length_delta < 0 ? "delta--negative" : "delta--positive"}`}>

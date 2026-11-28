@@ -8,6 +8,8 @@ MAX_FEED_ITEMS = 50
 
 @dataclass
 class FeedItem:
+    id: int
+    timestamp: int
     type: str
     title: str
     wiki: str
@@ -26,6 +28,8 @@ class FeedBuffer:
         if not event.is_qualifying:
             return None
         item = FeedItem(
+            id=event.id,
+            timestamp=event.timestamp,
             type=event.type,
             title=event.title,
             wiki=event.wiki,

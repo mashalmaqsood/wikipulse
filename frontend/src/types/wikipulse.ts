@@ -19,6 +19,8 @@ export interface VandalismVerdict {
 }
 
 export interface FeedItem {
+  id: number;
+  timestamp: number;
   type: string;
   title: string;
   wiki: string;

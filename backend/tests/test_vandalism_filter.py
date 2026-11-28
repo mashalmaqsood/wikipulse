@@ -4,6 +4,7 @@ from app.services.vandalism_filter import looks_suspicious
 
 def _event(user: str, comment: str, old: int, new: int) -> RecentChangeEvent:
     return RecentChangeEvent(
+        id=1,
         type="edit",
         title="Mars",
         wiki="enwiki",

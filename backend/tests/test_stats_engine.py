@@ -4,6 +4,7 @@ from app.services.stats_engine import StatsEngine
 
 def _event(type_: str, title: str, wiki: str = "enwiki") -> RecentChangeEvent:
     return RecentChangeEvent(
+        id=1,
         type=type_,
         title=title,
         wiki=wiki,

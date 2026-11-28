@@ -9,6 +9,7 @@ class ChangeLength(BaseModel):
 
 
 class RecentChangeEvent(BaseModel):
+    id: int
     type: str
     title: str
     wiki: str

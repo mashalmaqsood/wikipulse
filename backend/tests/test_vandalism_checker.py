@@ -8,6 +8,7 @@ from app.services.vandalism_checker import check_vandalism
 
 def _event(user: str = "ExampleEditor001", old: int = 1000, new: int = 50) -> RecentChangeEvent:
     return RecentChangeEvent(
+        id=1,
         type="edit",
         title="Mars",
         wiki="enwiki",
@@ -28,7 +29,7 @@ def test_clean_edit_skips_llm_entirely(monkeypatch):
     monkeypatch.setattr("app.services.vandalism_checker.complete", fake_complete)
 
     event = RecentChangeEvent(
-        type="edit", title="Mars", wiki="enwiki", user="ExampleEditor001",
+        id=1, type="edit", title="Mars", wiki="enwiki", user="ExampleEditor001",
         comment="Fixed a typo", timestamp=0, length={"old": 1000, "new": 1010},
     )
     result = asyncio.run(check_vandalism(settings, event))
