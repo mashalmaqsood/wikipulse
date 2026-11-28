@@ -88,6 +88,7 @@ function App() {
           <StatTile
             wide
             stale={isStale}
+            testId="stat-edits-per-minute"
             label="Edits per minute"
             value={activeStats.edits_per_minute.toFixed(1)}
             sublabel={selectedWiki === ALL_WIKIS ? "Across all wikis" : `On ${selectedWiki}`}

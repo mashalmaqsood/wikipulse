@@ -15,6 +15,7 @@ export function ThemeToggle({ effective, onToggle }: ThemeToggleProps) {
       onClick={onToggle}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
+      data-testid="theme-toggle"
     >
       {effective === "dark" ? <Sun size={16} /> : <Moon size={16} />}
     </button>

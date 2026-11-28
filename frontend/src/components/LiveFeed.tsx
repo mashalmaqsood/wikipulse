@@ -40,6 +40,7 @@ export function LiveFeed({ items }: { items: FeedItem[] }) {
           className="feed__pause-btn"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
+          data-testid="feed-pause-button"
         >
           {paused ? <Play size={12} /> : <Pause size={12} />}
           {paused ? "Resume" : "Pause"}
@@ -66,7 +67,7 @@ export function LiveFeed({ items }: { items: FeedItem[] }) {
       </div>
 
       {paused && (
-        <div className="feed__paused-banner">
+        <div className="feed__paused-banner" data-testid="feed-paused-banner">
           <span>Feed paused{waitingCount > 0 ? ` · ${waitingCount} new edits waiting` : ""}</span>
           <button type="button" onClick={() => setPaused(false)}>
             Show them
@@ -74,14 +75,14 @@ export function LiveFeed({ items }: { items: FeedItem[] }) {
         </div>
       )}
 
-      <ol className="live-feed">
+      <ol className="live-feed" data-testid="live-feed-list">
         {visible.length === 0 && (
           <li className="empty-state empty-state--feed">
             No edits match this filter yet. New edits will appear here as they arrive.
           </li>
         )}
         {visible.map((item, index) => (
-          <li key={index} className="live-feed__item">
+          <li key={index} className="live-feed__item" data-testid="live-feed-item">
             <div className="live-feed__row">
               <span className="live-feed__title">{item.title}</span>
               <span className={`live-feed__delta ${item.length_delta !== null && item.length_delta < 0 ? "delta--negative" : "delta--positive"}`}>

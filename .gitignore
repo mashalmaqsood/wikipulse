@@ -10,6 +10,11 @@ frontend/node_modules/
 frontend/dist/
 frontend/.env
 
+# E2E
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
 # Editor/OS
 .DS_Store
 .vscode/
