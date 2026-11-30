@@ -70,7 +70,7 @@ function App() {
   const distinctWikis = new Set(scopedFeed.map((item) => item.wiki)).size;
 
   const secondsSinceUpdate = summaryUpdatedAt ? Math.round((now - summaryUpdatedAt) / 1000) : null;
-  const isStale = status === "error" || data === null;
+  const isStale = status !== "open" || data === null;
 
   return (
     <div className="dashboard">
